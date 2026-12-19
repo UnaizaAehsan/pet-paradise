@@ -642,6 +642,20 @@ document.getElementById("contactButton").addEventListener("click", event => {
   openWhatsApp("Hello Pet Paradise! I would like to contact you.");
 });
 </script>
+<!-- Supabase Connection -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script>
+  const SUPABASE_URL = "https://vywljhmjapqifbqpesyf.supabase.co";
+
+  const SUPABASE_KEY = "sb_publishable_XhrRpqOMQ2ddgnOYe974HQ_oH6LP9W6";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  console.log("Pet Paradise connected to Supabase!");
+</script>
 </body>
 </html>
