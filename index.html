@@ -18,7 +18,10 @@
   --muted:#766e65;
 }
 * {box-sizing:border-box;margin:0;padding:0}
-html {scroll-behavior:smooth}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
 body {
   font-family:Arial,sans-serif;
   background:var(--cream);
@@ -332,7 +335,7 @@ footer a {color:#e8c29f}
       <option value="Rabbit">Rabbits</option>
       <option value="Other">Other pets</option>
     </select>
-    <select id="seller">
+    <select id="sellerFilter">
       <option value="">All sellers</option>
       <option value="Owner">Pet Paradise</option>
       <option value="Partner">Partner sellers</option>
@@ -545,7 +548,7 @@ function openWhatsApp(message) {
 // Search and filters
 const searchInput = document.getElementById("search");
 const animalFilter = document.getElementById("animal");
-const sellerFilter = document.getElementById("seller");
+const sellerFilter = document.getElementById("sellerFilter");
 const cards = document.querySelectorAll(".pet-card");
 
 function filterPets() {
