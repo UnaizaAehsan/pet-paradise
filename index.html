@@ -90,9 +90,15 @@ nav a:hover {color:var(--brown)}
 .whatsapp:hover {background:#3f6146}
 .no-results {display:none;text-align:center;padding:40px;color:var(--muted)}
 .loading {text-align:center;padding:40px;color:var(--muted)}
-.status-message {padding:13px;margin:15px 0;border-radius:8px;display:none;font-size:14px}
+.status-message {padding:13px;margin:15px 0;border-radius:8px;display:none;font-size:14px;overflow-wrap:anywhere}
 .status-error {background:#fce8e6;color:#a12622}
 .status-success {background:#eaf1e9;color:#466a4b}
+
+.photo-gallery {background:#f8f5f0;padding:10px}
+.photo-main {width:100%;height:220px;object-fit:cover;border-radius:8px}
+.photo-thumbnails {display:flex;gap:7px;margin-top:8px}
+.photo-thumbnails img {width:55px;height:48px;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid transparent}
+.photo-thumbnails img:hover {border-color:var(--brown)}
 
 .seller-section {background:#f0e7dc}
 .seller-layout {display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
@@ -231,10 +237,12 @@ footer a {color:#e8c29f}
         <label for="sellerName">Your name *</label>
         <input class="form-control" id="sellerName" required maxlength="100" placeholder="Enter your name">
       </div>
+
       <div class="form-group">
         <label for="petName">Pet name or title *</label>
         <input class="form-control" id="petName" required maxlength="100" placeholder="e.g. Persian Kitten">
       </div>
+
       <div class="form-group">
         <label for="petType">Animal category *</label>
         <select class="form-control" id="petType" required>
@@ -242,33 +250,52 @@ footer a {color:#e8c29f}
           <option>Cat</option><option>Dog</option><option>Bird</option><option>Rabbit</option><option>Other</option>
         </select>
       </div>
+
       <div class="form-group">
         <label for="breed">Breed or type</label>
         <input class="form-control" id="breed" maxlength="100" placeholder="Enter breed or type">
       </div>
+
       <div class="form-group">
         <label for="city">City *</label>
         <input class="form-control" id="city" required maxlength="100" placeholder="e.g. Islamabad">
       </div>
+
       <div class="form-group">
         <label for="age">Pet age</label>
         <input class="form-control" id="age" maxlength="50" placeholder="e.g. 6 months">
       </div>
+
       <div class="form-group">
         <label for="price">Expected price (PKR)</label>
         <input class="form-control" id="price" type="text" maxlength="50" placeholder="e.g. 20000 or Adoption">
       </div>
+
       <div class="form-group">
         <label for="health">Health and vaccination information</label>
         <textarea class="form-control" id="health" maxlength="2000" placeholder="Describe health status and available veterinary records"></textarea>
       </div>
+
       <div class="form-group">
         <label for="phone">Your contact number *</label>
         <input class="form-control" id="phone" type="tel" required maxlength="30" placeholder="Your WhatsApp number">
       </div>
 
+      <div class="form-group">
+        <label for="petPhotos">Upload pet photos (up to 3)</label>
+        <input
+          class="form-control"
+          id="petPhotos"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          multiple
+        >
+        <p class="note">Choose up to 3 JPG, PNG or WEBP photos. Maximum 5 MB each.</p>
+        <p id="photoMessage" class="note"></p>
+      </div>
+
       <button class="btn form-submit" type="submit">Submit Listing via WhatsApp</button>
-      <p class="note">Your listing will be saved as pending and reviewed before it appears publicly.</p>
+      <p class="note">Your listing will be saved as pending and reviewed before publication.</p>
       <div id="formMessage" class="status-message"></div>
     </form>
   </div>
@@ -319,6 +346,7 @@ const supabaseClient = window.supabase.createClient(
 
 // PET PARADISE WHATSAPP
 const WHATSAPP_NUMBER = "923158484277";
+const STORAGE_BUCKET = "pet-photos";
 
 function openWhatsApp(message) {
   const url = "https://wa.me/" + WHATSAPP_NUMBER +
@@ -341,10 +369,65 @@ const animalFilter = document.getElementById("animal");
 const loading = document.getElementById("loading");
 const noResults = document.getElementById("noResults");
 const loadError = document.getElementById("loadError");
+const photoInput = document.getElementById("petPhotos");
+const photoMessage = document.getElementById("photoMessage");
 
 let allPets = [];
 
-// FORMAT PRICE
+// PHOTO SELECTION VALIDATION
+photoInput.addEventListener("change", () => {
+  const files = Array.from(photoInput.files || []);
+
+  if (files.length > 3) {
+    photoInput.value = "";
+    photoMessage.textContent = "Please select no more than 3 photos.";
+    photoMessage.style.color = "#a12622";
+    return;
+  }
+
+  for (const file of files) {
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      photoInput.value = "";
+      photoMessage.textContent = "Only JPG, PNG and WEBP photos are allowed.";
+      photoMessage.style.color = "#a12622";
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      photoInput.value = "";
+      photoMessage.textContent = "Each photo must be 5 MB or smaller.";
+      photoMessage.style.color = "#a12622";
+      return;
+    }
+  }
+
+  photoMessage.textContent = files.length
+    ? files.length + " photo(s) selected successfully."
+    : "No photos selected.";
+
+  photoMessage.style.color = "#466a4b";
+});
+
+// READ PHOTO URLS
+function getPetPhotoUrls(imageUrl) {
+  if (!imageUrl) return [];
+
+  try {
+    const parsed = JSON.parse(imageUrl);
+    if (Array.isArray(parsed)) {
+      return parsed.filter(url =>
+        typeof url === "string" &&
+        /^https?:\/\//i.test(url)
+      );
+    }
+  } catch (error) {
+    // Existing single-photo URL is supported below.
+  }
+
+  return /^https?:\/\//i.test(imageUrl) ? [imageUrl] : [];
+}
+
+// PRICE DISPLAY
 function formatPrice(price) {
   if (price === null || price === undefined || price === "") {
     return "Contact for price";
@@ -352,16 +435,42 @@ function formatPrice(price) {
   return "PKR " + Number(price).toLocaleString("en-PK");
 }
 
-// CREATE A SAFE PET CARD
+// CREATE PET CARD
 function createPetCard(pet) {
   const article = document.createElement("article");
   article.className = "pet-card";
   article.dataset.animal = pet.category;
 
+  const photoUrls = getPetPhotoUrls(pet.image_url);
+  const gallery = document.createElement("div");
+  gallery.className = "photo-gallery";
+
   const img = document.createElement("img");
-  img.src = petImages[pet.category] || petImages.Other;
-  img.alt = pet.category + " listing";
+  img.className = "photo-main";
+  img.src = photoUrls[0] || petImages[pet.category] || petImages.Other;
+  img.alt = pet.pet_name + " photo";
   img.loading = "lazy";
+  gallery.appendChild(img);
+
+  if (photoUrls.length > 1) {
+    const thumbnails = document.createElement("div");
+    thumbnails.className = "photo-thumbnails";
+
+    photoUrls.forEach(url => {
+      const thumb = document.createElement("img");
+      thumb.src = url;
+      thumb.alt = "Photo of " + pet.pet_name;
+      thumb.loading = "lazy";
+
+      thumb.addEventListener("click", () => {
+        img.src = url;
+      });
+
+      thumbnails.appendChild(thumb);
+    });
+
+    gallery.appendChild(thumbnails);
+  }
 
   const info = document.createElement("div");
   info.className = "pet-info";
@@ -420,7 +529,7 @@ function createPetCard(pet) {
 
   buttons.appendChild(enquiry);
   info.append(top, details, price, buttons);
-  article.append(img, info);
+  article.append(gallery, info);
 
   return article;
 }
@@ -440,10 +549,8 @@ function displayPets() {
       pet.description
     ].filter(Boolean).join(" ").toLowerCase();
 
-    const matchesSearch = searchable.includes(term);
-    const matchesCategory = !category || pet.category === category;
-
-    return matchesSearch && matchesCategory;
+    return searchable.includes(term) &&
+      (!category || pet.category === category);
   });
 
   petGrid.replaceChildren();
@@ -455,7 +562,7 @@ function displayPets() {
   noResults.style.display = filteredPets.length === 0 ? "block" : "none";
 }
 
-// LOAD APPROVED PETS FROM SUPABASE
+// LOAD APPROVED PETS
 async function loadPets() {
   loading.style.display = "block";
   loadError.style.display = "none";
@@ -464,7 +571,7 @@ async function loadPets() {
   try {
     const { data, error } = await supabaseClient
       .from("pets")
-      .select("id,pet_name,category,breed,location,age,price,description,status,created_at")
+      .select("id,pet_name,category,breed,location,age,price,description,status,created_at,image_url")
       .eq("status", "approved")
       .order("created_at", { ascending: false });
 
@@ -483,7 +590,7 @@ async function loadPets() {
   }
 }
 
-// SEARCH AND CATEGORY FILTERS
+// SEARCH AND FILTERS
 searchInput.addEventListener("input", displayPets);
 animalFilter.addEventListener("change", displayPets);
 
@@ -494,6 +601,49 @@ document.querySelectorAll(".category").forEach(button => {
     document.getElementById("pets").scrollIntoView({behavior:"smooth"});
   });
 });
+
+// UPLOAD PHOTOS TO SUPABASE STORAGE
+async function uploadPetPhotos(files) {
+  const urls = [];
+
+  for (const file of files) {
+    const extension = file.name.split(".").pop().toLowerCase();
+    const safeExtension = ["jpg", "jpeg", "png", "webp"].includes(extension)
+      ? extension
+      : "jpg";
+
+    const uniqueName =
+      Date.now() + "-" +
+      Math.random().toString(36).slice(2) + "." +
+      safeExtension;
+
+    const filePath = "pet-listings/" + uniqueName;
+
+    const { error } = await supabaseClient.storage
+      .from(STORAGE_BUCKET)
+      .upload(filePath, file, {
+        cacheControl: "3600",
+        upsert: false,
+        contentType: file.type
+      });
+
+    if (error) {
+      throw new Error("Photo upload failed: " + error.message);
+    }
+
+    const { data } = supabaseClient.storage
+      .from(STORAGE_BUCKET)
+      .getPublicUrl(filePath);
+
+    if (!data || !data.publicUrl) {
+      throw new Error("Could not generate a public photo URL.");
+    }
+
+    urls.push(data.publicUrl);
+  }
+
+  return urls;
+}
 
 // SUBMIT PET LISTING
 document.getElementById("listingForm").addEventListener("submit", async event => {
@@ -512,6 +662,25 @@ document.getElementById("listingForm").addEventListener("submit", async event =>
   const priceText = document.getElementById("price").value.trim();
   const health = document.getElementById("health").value.trim();
   const phone = document.getElementById("phone").value.trim();
+  const files = Array.from(photoInput.files || []);
+
+  if (files.length > 3) {
+    formMessage.className = "status-message status-error";
+    formMessage.textContent = "Please select no more than 3 photos.";
+    formMessage.style.display = "block";
+    return;
+  }
+
+  for (const file of files) {
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
+        file.size > 5 * 1024 * 1024) {
+      formMessage.className = "status-message status-error";
+      formMessage.textContent =
+        "Please use JPG, PNG or WEBP photos. Each photo must be 5 MB or smaller.";
+      formMessage.style.display = "block";
+      return;
+    }
+  }
 
   let numericPrice = null;
 
@@ -532,24 +701,31 @@ document.getElementById("listingForm").addEventListener("submit", async event =>
       : ""
   ].filter(Boolean).join("\n");
 
-  const listing = {
-    seller_name: sellerName,
-    pet_name: petName,
-    category: category,
-    breed: breed || null,
-    location: city,
-    age: age || null,
-    price: numericPrice,
-    description: description || null,
-    whatsapp: phone,
-    status: "pending"
-  };
-
   submitButton.disabled = true;
-  submitButton.textContent = "Saving your listing...";
+  submitButton.textContent = "Uploading and saving...";
   formMessage.style.display = "none";
 
   try {
+    // Upload selected photos first.
+    const photoUrls = files.length
+      ? await uploadPetPhotos(files)
+      : [];
+
+    // Store up to three URLs as a JSON string in image_url.
+    const listing = {
+      seller_name: sellerName,
+      pet_name: petName,
+      category: category,
+      breed: breed || null,
+      location: city,
+      age: age || null,
+      price: numericPrice,
+      description: description || null,
+      whatsapp: phone,
+      image_url: photoUrls.length ? JSON.stringify(photoUrls) : null,
+      status: "pending"
+    };
+
     const { error } = await supabaseClient
       .from("pets")
       .insert([listing]);
@@ -567,6 +743,7 @@ document.getElementById("listingForm").addEventListener("submit", async event =>
       "Age: " + age,
       "Expected price: " + priceText,
       "Health details: " + health,
+      "Photos uploaded: " + photoUrls.length,
       "Contact: " + phone,
       "",
       "Please review my listing."
@@ -574,10 +751,11 @@ document.getElementById("listingForm").addEventListener("submit", async event =>
 
     formMessage.className = "status-message status-success";
     formMessage.textContent =
-      "Success! Your listing has been saved. It is pending review and will appear publicly only after approval.";
+      "Success! Your listing and photos have been saved. Your listing is pending review and will appear publicly after approval.";
     formMessage.style.display = "block";
 
     form.reset();
+    photoMessage.textContent = "";
 
     openWhatsApp(message);
 
@@ -586,7 +764,7 @@ document.getElementById("listingForm").addEventListener("submit", async event =>
 
     formMessage.className = "status-message status-error";
     formMessage.textContent =
-      "Sorry! Your listing could not be saved. Please try again. Error: " + error.message;
+      "Sorry! Your listing could not be saved. " + error.message;
     formMessage.style.display = "block";
 
   } finally {
