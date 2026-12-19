@@ -17,112 +17,457 @@
   --white:#ffffff;
   --muted:#766e65;
 }
+
 * {box-sizing:border-box;margin:0;padding:0}
+
 html {scroll-behavior:smooth;scroll-padding-top:100px}
-body {font-family:Arial,sans-serif;background:var(--cream);color:var(--dark);line-height:1.6}
+
+body {
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--dark);
+  line-height:1.6;
+}
+
 a {text-decoration:none;color:inherit}
 button,input,select,textarea {font:inherit}
 button {cursor:pointer}
 
 header {
-  background:white;padding:16px 7%;display:flex;
-  align-items:center;justify-content:space-between;
-  position:sticky;top:0;z-index:20;
+  background:white;
+  padding:16px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:20;
   box-shadow:0 2px 12px #0000000c;
 }
+
 .logo {font-size:25px;font-weight:800;color:var(--brown)}
+
 nav {display:flex;gap:23px;align-items:center}
+
 nav a {font-weight:600;font-size:14px}
 nav a:hover {color:var(--brown)}
+
 .nav-button,.btn {
-  display:inline-block;border:0;border-radius:8px;
-  background:var(--brown);color:white;padding:12px 20px;font-weight:700;
+  display:inline-block;
+  border:0;
+  border-radius:8px;
+  background:var(--brown);
+  color:white;
+  padding:12px 20px;
+  font-weight:700;
 }
+
 .nav-button:hover,.btn:hover {background:#75472e}
 
 .hero {
-  min-height:490px;padding:65px 8%;display:flex;
-  align-items:center;justify-content:space-between;
-  gap:45px;background:#f0e5d8;
+  min-height:490px;
+  padding:65px 8%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:45px;
+  background:#f0e5d8;
 }
-.hero-content {max-width:570px}
-.eyebrow {color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:12px}
-.hero h1 {font-size:clamp(38px,5vw,60px);line-height:1.12;margin:15px 0}
-.hero p {color:#6d6055;font-size:17px;margin-bottom:25px}
-.hero img {width:43%;height:390px;object-fit:cover;border-radius:24px}
-.hero-actions {display:flex;gap:12px;flex-wrap:wrap}
-.btn-outline {border:1px solid var(--brown);color:var(--brown);padding:11px 19px;border-radius:8px;font-weight:700}
 
-.trust-strip {display:grid;grid-template-columns:repeat(3,1fr);background:white;padding:23px 7%;gap:15px;text-align:center}
+.hero-content {max-width:570px}
+
+.eyebrow {
+  color:var(--green);
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:12px;
+}
+
+.hero h1 {
+  font-size:clamp(38px,5vw,60px);
+  line-height:1.12;
+  margin:15px 0;
+}
+
+.hero p {
+  color:#6d6055;
+  font-size:17px;
+  margin-bottom:25px;
+}
+
+.hero img {
+  width:43%;
+  height:390px;
+  object-fit:cover;
+  border-radius:24px;
+}
+
+.hero-actions {display:flex;gap:12px;flex-wrap:wrap}
+
+.btn-outline {
+  border:1px solid var(--brown);
+  color:var(--brown);
+  padding:11px 19px;
+  border-radius:8px;
+  font-weight:700;
+}
+
+.trust-strip {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  background:white;
+  padding:23px 7%;
+  gap:15px;
+  text-align:center;
+}
+
 .trust-strip strong {display:block;color:var(--green)}
 .trust-strip span {font-size:13px;color:var(--muted)}
 
 .section {padding:65px 7%}
+
 .section-heading {text-align:center;margin-bottom:30px}
 .section-heading h2 {font-size:34px;margin-bottom:7px}
 .section-heading p {color:var(--muted)}
 
-.categories {display:grid;grid-template-columns:repeat(5,1fr);gap:15px}
-.category {background:white;padding:22px 10px;text-align:center;border-radius:13px;border:1px solid #eee6dd;cursor:pointer;transition:.2s}
-.category:hover {transform:translateY(-4px);border-color:var(--brown)}
+.categories {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:15px;
+}
+
+.category {
+  background:white;
+  padding:22px 10px;
+  text-align:center;
+  border-radius:13px;
+  border:1px solid #eee6dd;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.category:hover {
+  transform:translateY(-4px);
+  border-color:var(--brown);
+}
+
 .category .emoji {font-size:36px;display:block}
 .category strong {font-size:15px}
 
 .marketplace {background:#fff}
-.filters {display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:25px 0}
-.filters input,.filters select,.form-control {
-  width:100%;padding:13px;border:1px solid #ded7ce;
-  border-radius:8px;background:white;color:var(--dark);outline-color:var(--brown);
+
+.filters {
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:12px;
+  margin:25px 0;
 }
-.pet-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.pet-card {border:1px solid #eee7df;background:white;border-radius:15px;overflow:hidden;transition:.2s}
-.pet-card:hover {transform:translateY(-4px);box-shadow:0 8px 24px #0000000c}
-.pet-card img {width:100%;height:220px;object-fit:cover;display:block;background:#eee4d7}
+
+.filters input,.filters select,.form-control {
+  width:100%;
+  padding:13px;
+  border:1px solid #ded7ce;
+  border-radius:8px;
+  background:white;
+  color:var(--dark);
+  outline-color:var(--brown);
+}
+
+.pet-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+}
+
+.pet-card {
+  border:1px solid #eee7df;
+  background:white;
+  border-radius:15px;
+  overflow:hidden;
+  transition:.2s;
+}
+
+.pet-card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 8px 24px #0000000c;
+}
+
+.pet-card img {
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  display:block;
+  background:#eee4d7;
+}
+
 .pet-info {padding:17px}
-.pet-top {display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+.pet-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+
 .pet-top h3 {font-size:19px}
-.tag {background:#eaf1e9;color:#466a4b;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700}
-.pet-info p {font-size:13px;color:var(--muted);margin:8px 0}
-.pet-price {font-size:17px;font-weight:800;color:var(--brown)}
+
+.tag {
+  background:#eaf1e9;
+  color:#466a4b;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:700;
+}
+
+.pet-info p {
+  font-size:13px;
+  color:var(--muted);
+  margin:8px 0;
+}
+
+.pet-price {
+  font-size:17px;
+  font-weight:800;
+  color:var(--brown);
+}
+
 .pet-buttons {display:flex;gap:8px;margin-top:15px}
-.pet-buttons a {flex:1;text-align:center;font-size:12px;padding:11px 7px}
+
+.pet-buttons a {
+  flex:1;
+  text-align:center;
+  font-size:12px;
+  padding:11px 7px;
+}
+
 .whatsapp {background:var(--green)}
 .whatsapp:hover {background:#3f6146}
-.no-results {display:none;text-align:center;padding:40px;color:var(--muted)}
-.loading {text-align:center;padding:40px;color:var(--muted)}
-.status-message {padding:13px;margin:15px 0;border-radius:8px;display:none;font-size:14px;overflow-wrap:anywhere}
+
+.no-results {
+  display:none;
+  text-align:center;
+  padding:40px;
+  color:var(--muted);
+}
+
+.loading {
+  text-align:center;
+  padding:40px;
+  color:var(--muted);
+}
+
+.status-message {
+  padding:13px;
+  margin:15px 0;
+  border-radius:8px;
+  display:none;
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+
 .status-error {background:#fce8e6;color:#a12622}
 .status-success {background:#eaf1e9;color:#466a4b}
 
 .photo-gallery {background:#f8f5f0;padding:10px}
-.photo-main {width:100%;height:220px;object-fit:cover;border-radius:8px}
-.photo-thumbnails {display:flex;gap:7px;margin-top:8px}
-.photo-thumbnails img {width:55px;height:48px;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid transparent}
-.photo-thumbnails img:hover {border-color:var(--brown)}
+
+.photo-main {
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  border-radius:8px;
+  cursor:zoom-in;
+}
+
+.photo-thumbnails {
+  display:flex;
+  gap:7px;
+  margin-top:8px;
+}
+
+.photo-thumbnails img {
+  width:55px;
+  height:48px;
+  object-fit:cover;
+  border-radius:6px;
+  cursor:pointer;
+  border:2px solid transparent;
+}
+
+.photo-thumbnails img:hover {
+  border-color:var(--brown);
+}
+
+/* FULL SCREEN PHOTO VIEWER */
+
+.photo-viewer {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background:rgba(0,0,0,0.97);
+  align-items:center;
+  justify-content:center;
+  padding:65px 70px;
+  overflow:hidden;
+  touch-action:pan-x pan-y;
+}
+
+.photo-viewer.active {display:flex}
+
+.photo-viewer-image {
+  max-width:100%;
+  max-height:85vh;
+  object-fit:contain;
+  cursor:zoom-in;
+  transition:transform 0.15s ease;
+  user-select:none;
+  -webkit-user-drag:none;
+  touch-action:none;
+}
+
+.viewer-close,
+.viewer-prev,
+.viewer-next,
+.viewer-zoom {
+  position:absolute;
+  border:0;
+  color:white;
+  background:rgba(255,255,255,0.17);
+  border-radius:50%;
+  width:45px;
+  height:45px;
+  font-size:25px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:2;
+}
+
+.viewer-close:hover,
+.viewer-prev:hover,
+.viewer-next:hover,
+.viewer-zoom:hover {
+  background:rgba(255,255,255,0.35);
+}
+
+.viewer-close {
+  top:18px;
+  right:22px;
+}
+
+.viewer-prev {
+  left:15px;
+  top:50%;
+  transform:translateY(-50%);
+}
+
+.viewer-next {
+  right:15px;
+  top:50%;
+  transform:translateY(-50%);
+}
+
+.viewer-controls {
+  position:absolute;
+  bottom:25px;
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+.viewer-zoom {
+  position:static;
+  cursor:pointer;
+}
+
+.viewer-counter {
+  color:white;
+  font-size:14px;
+  position:absolute;
+  bottom:82px;
+}
 
 .seller-section {background:#f0e7dc}
-.seller-layout {display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+
+.seller-layout {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+  align-items:center;
+}
+
 .seller-copy h2 {font-size:35px;margin:12px 0}
-.seller-copy p {color:var(--muted);margin-bottom:20px}
-.seller-form {background:white;padding:28px;border-radius:15px;box-shadow:0 5px 20px #00000009}
+
+.seller-copy p {
+  color:var(--muted);
+  margin-bottom:20px;
+}
+
+.seller-form {
+  background:white;
+  padding:28px;
+  border-radius:15px;
+  box-shadow:0 5px 20px #00000009;
+}
+
 .seller-form h3 {margin-bottom:18px}
+
 .form-group {margin-bottom:14px}
-.form-group label {display:block;font-weight:700;font-size:13px;margin-bottom:6px}
+
+.form-group label {
+  display:block;
+  font-weight:700;
+  font-size:13px;
+  margin-bottom:6px;
+}
+
 .form-control {font-size:14px}
-textarea.form-control {min-height:90px;resize:vertical}
+
+textarea.form-control {
+  min-height:90px;
+  resize:vertical;
+}
+
 .form-submit {width:100%;margin-top:8px}
+
 .form-submit:disabled {opacity:.6;cursor:not-allowed}
+
 .note {font-size:12px;color:var(--muted);margin-top:12px}
 
 .about-box {max-width:850px;margin:auto;text-align:center}
+
 .about-box p {color:var(--muted);margin-top:12px}
-.welfare {background:#eaf0e7;padding:28px;border-radius:13px;margin-top:30px}
+
+.welfare {
+  background:#eaf0e7;
+  padding:28px;
+  border-radius:13px;
+  margin-top:30px;
+}
+
 .welfare h3 {color:var(--green);margin-bottom:8px}
+
 .welfare p {font-size:14px;color:#526050}
+
 .contact {text-align:center;background:white}
+
 .contact p {color:var(--muted);margin:10px 0 20px}
-footer {background:var(--dark);color:white;padding:35px 7%;text-align:center}
-footer p {color:#d3c7bb;font-size:13px;margin-top:8px}
+
+footer {
+  background:var(--dark);
+  color:white;
+  padding:35px 7%;
+  text-align:center;
+}
+
+footer p {
+  color:#d3c7bb;
+  font-size:13px;
+  margin-top:8px;
+}
+
 footer a {color:#e8c29f}
 
 @media(max-width:850px) {
@@ -130,17 +475,35 @@ footer a {color:#e8c29f}
   .categories {grid-template-columns:repeat(3,1fr)}
   .hero img {width:42%}
 }
+
 @media(max-width:600px) {
   header {padding:14px 5%;flex-wrap:wrap}
-  nav {width:100%;justify-content:center;gap:13px;margin-top:12px;flex-wrap:wrap}
+  nav {
+    width:100%;
+    justify-content:center;
+    gap:13px;
+    margin-top:12px;
+    flex-wrap:wrap;
+  }
   nav a {font-size:12px}
-  .hero {padding:45px 6%;flex-direction:column}
+  .hero {
+    padding:45px 6%;
+    flex-direction:column;
+  }
   .hero img {width:100%;height:270px}
   .hero h1 {font-size:40px}
   .trust-strip {grid-template-columns:1fr}
   .section {padding:45px 5%}
   .categories {grid-template-columns:repeat(2,1fr)}
   .filters,.seller-layout,.pet-grid {grid-template-columns:1fr}
+
+  .photo-viewer {padding:60px 45px}
+  .photo-viewer-image {
+    max-width:100%;
+    max-height:75vh;
+  }
+  .viewer-prev {left:5px}
+  .viewer-next {right:5px}
 }
 </style>
 </head>
@@ -247,7 +610,11 @@ footer a {color:#e8c29f}
         <label for="petType">Animal category *</label>
         <select class="form-control" id="petType" required>
           <option value="">Choose animal</option>
-          <option>Cat</option><option>Dog</option><option>Bird</option><option>Rabbit</option><option>Other</option>
+          <option>Cat</option>
+          <option>Dog</option>
+          <option>Bird</option>
+          <option>Rabbit</option>
+          <option>Other</option>
         </select>
       </div>
 
@@ -283,13 +650,7 @@ footer a {color:#e8c29f}
 
       <div class="form-group">
         <label for="petPhotos">Upload pet photos (up to 3)</label>
-        <input
-          class="form-control"
-          id="petPhotos"
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          multiple
-        >
+        <input class="form-control" id="petPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
         <p class="note">Choose up to 3 JPG, PNG or WEBP photos. Maximum 5 MB each.</p>
         <p id="photoMessage" class="note"></p>
       </div>
@@ -330,12 +691,33 @@ footer a {color:#e8c29f}
   <p>Responsible pet ownership matters.</p>
 </footer>
 
+<!-- FULL SCREEN PHOTO VIEWER -->
+
+<div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="Pet photo viewer">
+  <button class="viewer-close" id="viewerClose" aria-label="Close photo viewer">&times;</button>
+
+  <button class="viewer-prev" id="viewerPrev" aria-label="Previous photo">&#10094;</button>
+
+  <img class="photo-viewer-image" id="viewerImage" alt="Full size pet photo">
+
+  <button class="viewer-next" id="viewerNext" aria-label="Next photo">&#10095;</button>
+
+  <div class="viewer-counter" id="viewerCounter">1 / 3</div>
+
+  <div class="viewer-controls">
+    <button class="viewer-zoom" id="zoomOut" aria-label="Zoom out">−</button>
+    <button class="viewer-zoom" id="zoomReset" aria-label="Reset zoom">⟲</button>
+    <button class="viewer-zoom" id="zoomIn" aria-label="Zoom in">+</button>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 "use strict";
 
 // SUPABASE CONNECTION
+
 const SUPABASE_URL = "https://vywljhmjapqifbqpesyf.supabase.co";
 const SUPABASE_KEY = "sb_publishable_XhrRpqOMQ2ddgnOYe974HQ_oH6LP9W6";
 
@@ -345,16 +727,198 @@ const supabaseClient = window.supabase.createClient(
 );
 
 // PET PARADISE WHATSAPP
+
 const WHATSAPP_NUMBER = "923158484277";
 const STORAGE_BUCKET = "pet-photos";
 
 function openWhatsApp(message) {
   const url = "https://wa.me/" + WHATSAPP_NUMBER +
     "?text=" + encodeURIComponent(message);
+
   window.open(url, "_blank", "noopener,noreferrer");
 }
 
+// FULL SCREEN PHOTO GALLERY
+
+const photoViewer = document.getElementById("photoViewer");
+const viewerImage = document.getElementById("viewerImage");
+const viewerCounter = document.getElementById("viewerCounter");
+
+let viewerPhotos = [];
+let viewerIndex = 0;
+let viewerZoom = 1;
+let previousBodyOverflow = "";
+
+function updateViewer() {
+  viewerImage.src = viewerPhotos[viewerIndex];
+  viewerImage.style.transform = "scale(" + viewerZoom + ")";
+
+  viewerCounter.textContent =
+    (viewerIndex + 1) + " / " + viewerPhotos.length;
+
+  document.getElementById("viewerPrev").style.display =
+    viewerPhotos.length > 1 ? "flex" : "none";
+
+  document.getElementById("viewerNext").style.display =
+    viewerPhotos.length > 1 ? "flex" : "none";
+
+  viewerImage.style.cursor = viewerZoom > 1 ? "zoom-out" : "zoom-in";
+}
+
+function openPhotoViewer(photos, index) {
+  if (!photos || photos.length === 0) return;
+
+  viewerPhotos = photos;
+  viewerIndex = index;
+  viewerZoom = 1;
+
+  updateViewer();
+
+  previousBodyOverflow = document.body.style.overflow;
+  photoViewer.classList.add("active");
+  document.body.style.overflow = "hidden";
+
+  document.getElementById("viewerClose").focus();
+}
+
+function closePhotoViewer() {
+  photoViewer.classList.remove("active");
+  document.body.style.overflow = previousBodyOverflow;
+
+  viewerImage.src = "";
+  viewerZoom = 1;
+  viewerPhotos = [];
+}
+
+function changeViewerPhoto(direction) {
+  if (viewerPhotos.length <= 1) return;
+
+  viewerIndex =
+    (viewerIndex + direction + viewerPhotos.length) %
+    viewerPhotos.length;
+
+  viewerZoom = 1;
+  updateViewer();
+}
+
+function setViewerZoom(value) {
+  viewerZoom = Math.max(1, Math.min(4, value));
+  updateViewer();
+}
+
+document.getElementById("viewerClose").addEventListener(
+  "click", closePhotoViewer
+);
+
+document.getElementById("viewerPrev").addEventListener("click", () => {
+  changeViewerPhoto(-1);
+});
+
+document.getElementById("viewerNext").addEventListener("click", () => {
+  changeViewerPhoto(1);
+});
+
+document.getElementById("zoomIn").addEventListener("click", () => {
+  setViewerZoom(viewerZoom + 0.5);
+});
+
+document.getElementById("zoomOut").addEventListener("click", () => {
+  setViewerZoom(viewerZoom - 0.5);
+});
+
+document.getElementById("zoomReset").addEventListener("click", () => {
+  setViewerZoom(1);
+});
+
+viewerImage.addEventListener("click", () => {
+  setViewerZoom(viewerZoom >= 3 ? 1 : viewerZoom + 0.5);
+});
+
+// MOUSE WHEEL ZOOM
+
+viewerImage.addEventListener("wheel", event => {
+  event.preventDefault();
+
+  setViewerZoom(
+    viewerZoom + (event.deltaY < 0 ? 0.25 : -0.25)
+  );
+}, { passive: false });
+
+// CLOSE WHEN BACKGROUND IS CLICKED
+
+photoViewer.addEventListener("click", event => {
+  if (event.target === photoViewer) {
+    closePhotoViewer();
+  }
+});
+
+// KEYBOARD CONTROLS
+
+document.addEventListener("keydown", event => {
+  if (!photoViewer.classList.contains("active")) return;
+
+  if (event.key === "Escape") {
+    closePhotoViewer();
+  }
+
+  if (event.key === "ArrowRight") {
+    changeViewerPhoto(1);
+  }
+
+  if (event.key === "ArrowLeft") {
+    changeViewerPhoto(-1);
+  }
+
+  if (event.key === "+" || event.key === "=") {
+    setViewerZoom(viewerZoom + 0.5);
+  }
+
+  if (event.key === "-") {
+    setViewerZoom(viewerZoom - 0.5);
+  }
+});
+
+// MOBILE PINCH TO ZOOM
+
+let pinchStartDistance = 0;
+let pinchStartZoom = 1;
+
+function getTouchDistance(touches) {
+  const dx = touches[0].clientX - touches[1].clientX;
+  const dy = touches[0].clientY - touches[1].clientY;
+
+  return Math.sqrt(dx * dx + dy * dy);
+}
+
+viewerImage.addEventListener("touchstart", event => {
+  if (event.touches.length === 2) {
+    event.preventDefault();
+
+    pinchStartDistance = getTouchDistance(event.touches);
+    pinchStartZoom = viewerZoom;
+  }
+}, { passive: false });
+
+viewerImage.addEventListener("touchmove", event => {
+  if (event.touches.length === 2 && pinchStartDistance > 0) {
+    event.preventDefault();
+
+    const currentDistance = getTouchDistance(event.touches);
+
+    setViewerZoom(
+      pinchStartZoom * currentDistance / pinchStartDistance
+    );
+  }
+}, { passive: false });
+
+viewerImage.addEventListener("touchend", event => {
+  if (event.touches.length < 2) {
+    pinchStartDistance = 0;
+  }
+});
+
 // PET IMAGES
+
 const petImages = {
   Cat: "https://images.unsplash.com/photo-1574158622682-e40e69881006?w=700",
   Dog: "https://images.unsplash.com/photo-1552053831-71594a27632d?w=700",
@@ -375,6 +939,7 @@ const photoMessage = document.getElementById("photoMessage");
 let allPets = [];
 
 // PHOTO SELECTION VALIDATION
+
 photoInput.addEventListener("change", () => {
   const files = Array.from(photoInput.files || []);
 
@@ -409,11 +974,13 @@ photoInput.addEventListener("change", () => {
 });
 
 // READ PHOTO URLS
+
 function getPetPhotoUrls(imageUrl) {
   if (!imageUrl) return [];
 
   try {
     const parsed = JSON.parse(imageUrl);
+
     if (Array.isArray(parsed)) {
       return parsed.filter(url =>
         typeof url === "string" &&
@@ -428,42 +995,70 @@ function getPetPhotoUrls(imageUrl) {
 }
 
 // PRICE DISPLAY
+
 function formatPrice(price) {
   if (price === null || price === undefined || price === "") {
     return "Contact for price";
   }
+
   return "PKR " + Number(price).toLocaleString("en-PK");
 }
 
 // CREATE PET CARD
+
 function createPetCard(pet) {
   const article = document.createElement("article");
   article.className = "pet-card";
   article.dataset.animal = pet.category;
 
   const photoUrls = getPetPhotoUrls(pet.image_url);
+
   const gallery = document.createElement("div");
   gallery.className = "photo-gallery";
 
   const img = document.createElement("img");
   img.className = "photo-main";
-  img.src = photoUrls[0] || petImages[pet.category] || petImages.Other;
+
+  img.src = photoUrls[0] ||
+    petImages[pet.category] ||
+    petImages.Other;
+
   img.alt = pet.pet_name + " photo";
   img.loading = "lazy";
+
+  const galleryPhotos = photoUrls.length
+    ? photoUrls
+    : [img.src];
+
+  let currentPhotoIndex = 0;
+
+  // OPEN MAIN PHOTO IN FULL SCREEN
+
+  img.addEventListener("click", () => {
+    openPhotoViewer(galleryPhotos, currentPhotoIndex);
+  });
+
   gallery.appendChild(img);
+
+  // PHOTO THUMBNAILS
 
   if (photoUrls.length > 1) {
     const thumbnails = document.createElement("div");
     thumbnails.className = "photo-thumbnails";
 
-    photoUrls.forEach(url => {
+    photoUrls.forEach((url, index) => {
       const thumb = document.createElement("img");
+
       thumb.src = url;
       thumb.alt = "Photo of " + pet.pet_name;
       thumb.loading = "lazy";
 
       thumb.addEventListener("click", () => {
+        currentPhotoIndex = index;
         img.src = url;
+
+        // OPEN SELECTED THUMBNAIL IN FULL SCREEN
+        openPhotoViewer(galleryPhotos, currentPhotoIndex);
       });
 
       thumbnails.appendChild(thumb);
@@ -517,6 +1112,7 @@ function createPetCard(pet) {
 
   enquiry.addEventListener("click", event => {
     event.preventDefault();
+
     openWhatsApp(
       "Hello Pet Paradise! I am interested in this approved listing:\n\n" +
       "Pet: " + pet.pet_name + "\n" +
@@ -528,6 +1124,7 @@ function createPetCard(pet) {
   });
 
   buttons.appendChild(enquiry);
+
   info.append(top, details, price, buttons);
   article.append(gallery, info);
 
@@ -535,6 +1132,7 @@ function createPetCard(pet) {
 }
 
 // DISPLAY PETS
+
 function displayPets() {
   const term = searchInput.value.toLowerCase().trim();
   const category = animalFilter.value;
@@ -559,10 +1157,12 @@ function displayPets() {
     petGrid.appendChild(createPetCard(pet));
   });
 
-  noResults.style.display = filteredPets.length === 0 ? "block" : "none";
+  noResults.style.display =
+    filteredPets.length === 0 ? "block" : "none";
 }
 
 // LOAD APPROVED PETS
+
 async function loadPets() {
   loading.style.display = "block";
   loadError.style.display = "none";
@@ -582,15 +1182,19 @@ async function loadPets() {
 
   } catch (error) {
     console.error("Could not load pets:", error);
+
     loadError.textContent =
       "Could not load pet listings. Please refresh the page or try again later.";
+
     loadError.style.display = "block";
+
   } finally {
     loading.style.display = "none";
   }
 }
 
 // SEARCH AND FILTERS
+
 searchInput.addEventListener("input", displayPets);
 animalFilter.addEventListener("change", displayPets);
 
@@ -598,16 +1202,21 @@ document.querySelectorAll(".category").forEach(button => {
   button.addEventListener("click", () => {
     animalFilter.value = button.dataset.category;
     displayPets();
-    document.getElementById("pets").scrollIntoView({behavior:"smooth"});
+
+    document.getElementById("pets").scrollIntoView({
+      behavior:"smooth"
+    });
   });
 });
 
 // UPLOAD PHOTOS TO SUPABASE STORAGE
+
 async function uploadPetPhotos(files) {
   const urls = [];
 
   for (const file of files) {
     const extension = file.name.split(".").pop().toLowerCase();
+
     const safeExtension = ["jpg", "jpeg", "png", "webp"].includes(extension)
       ? extension
       : "jpg";
@@ -646,6 +1255,7 @@ async function uploadPetPhotos(files) {
 }
 
 // SUBMIT PET LISTING
+
 document.getElementById("listingForm").addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -674,9 +1284,12 @@ document.getElementById("listingForm").addEventListener("submit", async event =>
   for (const file of files) {
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
         file.size > 5 * 1024 * 1024) {
+
       formMessage.className = "status-message status-error";
+
       formMessage.textContent =
         "Please use JPG, PNG or WEBP photos. Each photo must be 5 MB or smaller.";
+
       formMessage.style.display = "block";
       return;
     }
@@ -689,6 +1302,7 @@ document.getElementById("listingForm").addEventListener("submit", async event =>
 
     if (/^\d+(\.\d+)?$/.test(cleanedPrice)) {
       numericPrice = Number(cleanedPrice);
+
     } else if (/^\d+(\.\d+)?\s*k$/i.test(cleanedPrice)) {
       numericPrice = Number(cleanedPrice.replace(/k/i, "")) * 1000;
     }
@@ -706,12 +1320,10 @@ document.getElementById("listingForm").addEventListener("submit", async event =>
   formMessage.style.display = "none";
 
   try {
-    // Upload selected photos first.
     const photoUrls = files.length
       ? await uploadPetPhotos(files)
       : [];
 
-    // Store up to three URLs as a JSON string in image_url.
     const listing = {
       seller_name: sellerName,
       pet_name: petName,
@@ -750,8 +1362,10 @@ document.getElementById("listingForm").addEventListener("submit", async event =>
     ].join("\n");
 
     formMessage.className = "status-message status-success";
+
     formMessage.textContent =
       "Success! Your listing and photos have been saved. Your listing is pending review and will appear publicly after approval.";
+
     formMessage.style.display = "block";
 
     form.reset();
@@ -763,8 +1377,10 @@ document.getElementById("listingForm").addEventListener("submit", async event =>
     console.error("Pet listing error:", error);
 
     formMessage.className = "status-message status-error";
+
     formMessage.textContent =
       "Sorry! Your listing could not be saved. " + error.message;
+
     formMessage.style.display = "block";
 
   } finally {
@@ -774,12 +1390,15 @@ document.getElementById("listingForm").addEventListener("submit", async event =>
 });
 
 // CONTACT BUTTON
+
 document.getElementById("contactButton").addEventListener("click", event => {
   event.preventDefault();
+
   openWhatsApp("Hello Pet Paradise! I would like to contact you.");
 });
 
 // START WEBSITE
+
 loadPets();
 
 console.log("Pet Paradise connected to Supabase successfully.");
