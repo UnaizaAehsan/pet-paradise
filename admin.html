@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pet Paradise - Admin Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f8f4ef;color:#30271f}
+header{background:#704a32;color:white;padding:20px;text-align:center}
+main{max-width:1100px;margin:30px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:12px;margin-bottom:20px;box-shadow:0 2px 10px #0001}
+input{display:block;width:100%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:7px}
+button{padding:10px 15px;border:0;border-radius:7px;cursor:pointer;margin:4px;background:#805638;color:white}
+button:hover{opacity:.85}
+.approve{background:#25834b}
+.reject{background:#b87920}
+.delete{background:#b52f2f}
+.pet{border:1px solid #eee;padding:15px;border-radius:10px;margin:15px 0}
+.photos{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.photos img{width:130px;height:110px;object-fit:cover;border-radius:8px;cursor:pointer}
+.status{font-weight:bold}
+.hidden{display:none}
+#message{margin:12px 0;color:#9a3328}
+#viewer{display:none;position:fixed;inset:0;background:#000e;z-index:10;align-items:center;justify-content:center}
+#viewer img{max-width:90%;max-height:85%;object-fit:contain}
+#viewer button{position:absolute;top:15px;right:15px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🐾 Pet Paradise Admin Dashboard</h1>
+<p>Manage pet listings</p>
+</header>
+
+<main>
+<section class="card" id="loginBox">
+<h2>Admin Login</h2>
+<input type="email" id="email" placeholder="Admin email">
+<input type="password" id="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="message"></p>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="card">
+<h2>Manage Pet Listings</h2>
+<p>Review submissions and approve or reject listings.</p>
+<button onclick="loadPets()">Refresh Listings</button>
+<button onclick="logout()">Logout</button>
+<p id="result"></p>
+</div>
+<div id="pets"></div>
+</section>
+</main>
+
+<div id="viewer" onclick="closeViewer()">
+<button>Close ✕</button>
+<img id="viewerImage" alt="Pet photo">
+</div>
+
+<script>
+const SUPABASE_URL = "https://vywljhmjapqifbqpesyf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_XhrRpqOMQ2ddgnOYe974HQ_oH6LP9W6";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+function showMessage(text){
+ document.getElementById("message").textContent=text;
+}
+
+async function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+
+ if(!email || !password){
+  showMessage("Enter your email and password.");
+  return;
+ }
+
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+
+ if(error){
+  showMessage(error.message);
+  return;
+ }
+
+ document.getElementById("loginBox").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+ await loadPets();
+}
+
+async function logout(){
+ await db.auth.signOut();
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("loginBox").classList.remove("hidden");
+ document.getElementById("password").value="";
+}
+
+async function loadPets(){
+ const result=document.getElementById("result");
+ const container=document.getElementById("pets");
+
+ result.textContent="Loading listings...";
+ container.innerHTML="";
+
+ const {data,error}=await db
+  .from("pets")
+  .select("*")
+  .order("created_at",{ascending:false});
+
+ if(error){
+  result.textContent="Could not load listings: "+error.message;
+  return;
+ }
+
+ result.textContent=data.length+" listing(s) found.";
+
+ if(data.length===0){
+  container.innerHTML="<div class='card'>No pet listings found.</div>";
+  return;
+ }
+
+ data.forEach(pet=>{
+  let photos=[];
+  try{
+   photos=JSON.parse(pet.image_url || "[]");
+   if(!Array.isArray(photos)) photos=[pet.image_url];
+  }catch(e){
+   photos=pet.image_url?[pet.image_url]:[];
+  }
+
+  const div=document.createElement("div");
+  div.className="card pet";
+
+  const title=document.createElement("h3");
+  title.textContent=pet.pet_name || "Unnamed pet";
+  div.appendChild(title);
+
+  const details=document.createElement("p");
+  details.textContent=
+   "Category: "+(pet.category||"")+
+   " | Breed: "+(pet.breed||"")+
+   " | City: "+(pet.location||"")+
+   " | Age: "+(pet.age||"")+
+   " | Price: "+(pet.price||"");
+  div.appendChild(details);
+
+  const seller=document.createElement("p");
+  seller.textContent="Seller: "+(pet.seller_name||"")+
+   " | WhatsApp: "+(pet.whatsapp||"");
+  div.appendChild(seller);
+
+  const description=document.createElement("p");
+  description.textContent="Description: "+(pet.description||"");
+  div.appendChild(description);
+
+  const status=document.createElement("p");
+  status.className="status";
+  status.textContent="Status: "+(pet.status||"unknown");
+  div.appendChild(status);
+
+  const photoBox=document.createElement("div");
+  photoBox.className="photos";
+
+  photos.filter(Boolean).forEach(url=>{
+   const img=document.createElement("img");
+   img.src=url;
+   img.alt="Pet listing photo";
+   img.onclick=()=>openViewer(url);
+   photoBox.appendChild(img);
+  });
+  div.appendChild(photoBox);
+
+  const approve=document.createElement("button");
+  approve.className="approve";
+  approve.textContent="Approve";
+  approve.onclick=()=>changeStatus(pet.id,"approved");
+
+  const reject=document.createElement("button");
+  reject.className="reject";
+  reject.textContent="Reject";
+  reject.onclick=()=>changeStatus(pet.id,"rejected");
+
+  const remove=document.createElement("button");
+  remove.className="delete";
+  remove.textContent="Delete";
+  remove.onclick=()=>deletePet(pet.id);
+
+  div.append(approve,reject,remove);
+  container.appendChild(div);
+ });
+}
+
+async function changeStatus(id,status){
+ const {error}=await db
+  .from("pets")
+  .update({status:status})
+  .eq("id",id);
+
+ if(error){
+  alert("Update failed: "+error.message);
+  return;
+ }
+ alert("Listing status changed to "+status+".");
+ await loadPets();
+}
+
+async function deletePet(id){
+ if(!confirm("Are you sure you want to delete this listing?")) return;
+
+ const {error}=await db
+  .from("pets")
+  .delete()
+  .eq("id",id);
+
+ if(error){
+  alert("Delete failed: "+error.message);
+  return;
+ }
+ alert("Listing deleted.");
+ await loadPets();
+}
+
+function openViewer(url){
+ document.getElementById("viewerImage").src=url;
+ document.getElementById("viewer").style.display="flex";
+}
+function closeViewer(){
+ document.getElementById("viewer").style.display="none";
+}
+
+db.auth.getSession().then(({data})=>{
+ if(data.session){
+  document.getElementById("loginBox").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+  loadPets();
+ }
+});
+</script>
+</body>
+</html>
