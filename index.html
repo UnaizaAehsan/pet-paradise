@@ -19,8 +19,8 @@
 }
 * {box-sizing:border-box;margin:0;padding:0}
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 100px;
+  scroll-behavior:smooth;
+  scroll-padding-top:100px;
 }
 body {
   font-family:Arial,sans-serif;
@@ -31,6 +31,7 @@ body {
 a {text-decoration:none;color:inherit}
 button,input,select,textarea {font:inherit}
 button {cursor:pointer}
+
 header {
   background:white;
   padding:16px 7%;
@@ -46,6 +47,7 @@ header {
 nav {display:flex;gap:23px;align-items:center}
 nav a {font-weight:600;font-size:14px}
 nav a:hover {color:var(--brown)}
+
 .nav-button,.btn {
   display:inline-block;
   border:0;
@@ -56,6 +58,7 @@ nav a:hover {color:var(--brown)}
   font-weight:700;
 }
 .nav-button:hover,.btn:hover {background:#75472e}
+
 .hero {
   min-height:490px;
   padding:65px 8%;
@@ -93,6 +96,7 @@ nav a:hover {color:var(--brown)}
   border-radius:8px;
   font-weight:700;
 }
+
 .trust-strip {
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -103,10 +107,12 @@ nav a:hover {color:var(--brown)}
 }
 .trust-strip strong {display:block;color:var(--green)}
 .trust-strip span {font-size:13px;color:var(--muted)}
+
 .section {padding:65px 7%}
 .section-heading {text-align:center;margin-bottom:30px}
 .section-heading h2 {font-size:34px;margin-bottom:7px}
 .section-heading p {color:var(--muted)}
+
 .categories {
   display:grid;
   grid-template-columns:repeat(5,1fr);
@@ -127,6 +133,7 @@ nav a:hover {color:var(--brown)}
 }
 .category .emoji {font-size:36px;display:block}
 .category strong {font-size:15px}
+
 .marketplace {background:#fff}
 .filters {
   display:grid;
@@ -134,8 +141,7 @@ nav a:hover {color:var(--brown)}
   gap:12px;
   margin:25px 0;
 }
-.filters input,.filters select,
-.form-control {
+.filters input,.filters select,.form-control {
   width:100%;
   padding:13px;
   border:1px solid #ded7ce;
@@ -144,6 +150,7 @@ nav a:hover {color:var(--brown)}
   color:var(--dark);
   outline-color:var(--brown);
 }
+
 .pet-grid {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -194,9 +201,8 @@ nav a:hover {color:var(--brown)}
   padding:40px;
   color:var(--muted);
 }
-.seller-section {
-  background:#f0e7dc;
-}
+
+.seller-section {background:#f0e7dc}
 .seller-layout {
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -223,6 +229,7 @@ nav a:hover {color:var(--brown)}
 textarea.form-control {min-height:90px;resize:vertical}
 .form-submit {width:100%;margin-top:8px}
 .note {font-size:12px;color:var(--muted);margin-top:12px}
+
 .about-box {
   max-width:850px;
   margin:auto;
@@ -237,8 +244,10 @@ textarea.form-control {min-height:90px;resize:vertical}
 }
 .welfare h3 {color:var(--green);margin-bottom:8px}
 .welfare p {font-size:14px;color:#526050}
+
 .contact {text-align:center;background:white}
 .contact p {color:var(--muted);margin:10px 0 20px}
+
 footer {
   background:var(--dark);
   color:white;
@@ -247,7 +256,7 @@ footer {
 }
 footer p {color:#d3c7bb;font-size:13px;margin-top:8px}
 footer a {color:#e8c29f}
-.mobile-menu {display:none}
+
 @media(max-width:850px) {
   .pet-grid {grid-template-columns:repeat(2,1fr)}
   .categories {grid-template-columns:repeat(3,1fr)}
@@ -255,7 +264,13 @@ footer a {color:#e8c29f}
 }
 @media(max-width:600px) {
   header {padding:14px 5%;flex-wrap:wrap}
-  nav {width:100%;justify-content:center;gap:13px;margin-top:12px;flex-wrap:wrap}
+  nav {
+    width:100%;
+    justify-content:center;
+    gap:13px;
+    margin-top:12px;
+    flex-wrap:wrap;
+  }
   nav a {font-size:12px}
   .hero {padding:45px 6%;flex-direction:column}
   .hero img {width:100%;height:270px}
@@ -277,14 +292,15 @@ footer a {color:#e8c29f}
   <nav>
     <a href="#home">Home</a>
     <a href="#pets">Find Pets</a>
-    <a href="#seller">Sell a Pet</a>
+    <a href="#submit-pet-listing">Sell a Pet</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
-    <a href="#seller" class="nav-button">List Your Pet</a>
+    <a href="#submit-pet-listing" class="nav-button">List Your Pet</a>
   </nav>
 </header>
 
 <main>
+
 <section class="hero" id="home">
   <div class="hero-content">
     <div class="eyebrow">Welcome to Pet Paradise Pakistan</div>
@@ -292,7 +308,7 @@ footer a {color:#e8c29f}
     <p>Discover adorable pets, connect with responsible pet owners and find a loving companion for your family.</p>
     <div class="hero-actions">
       <a href="#pets" class="btn">Explore Pets</a>
-      <a href="#seller" class="btn-outline">List Your Pet</a>
+      <a href="#submit-pet-listing" class="btn-outline">List Your Pet</a>
     </div>
   </div>
   <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=1000" alt="Beautiful cat">
@@ -343,8 +359,6 @@ footer a {color:#e8c29f}
   </div>
 
   <div class="pet-grid" id="petGrid">
-
-    <!-- DEMO LISTINGS: Replace with genuine, approved listings. -->
 
     <article class="pet-card" data-animal="Cat" data-seller="Owner">
       <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?w=700" alt="Persian cat">
@@ -429,13 +443,16 @@ footer a {color:#e8c29f}
         </div>
       </div>
     </article>
+
   </div>
+
   <div class="no-results" id="noResults">No matching pets found. Try another search.</div>
   <p class="note">Illustrative demonstration listings only. These are not confirmed available animals. Replace them with genuine listings before promoting the marketplace.</p>
 </section>
 
 <section class="section seller-section" id="seller">
   <div class="seller-layout">
+
     <div class="seller-copy">
       <div class="eyebrow">For pet owners and sellers</div>
       <h2>Have a Pet to List?</h2>
@@ -445,7 +462,7 @@ footer a {color:#e8c29f}
     </div>
 
     <form class="seller-form" id="listingForm">
-      <h3>Submit Your Pet Listing</h3>
+      <h3 id="submit-pet-listing">Submit Your Pet Listing</h3>
 
       <div class="form-group">
         <label for="sellerName">Your name *</label>
@@ -502,6 +519,7 @@ footer a {color:#e8c29f}
       <button class="btn form-submit" type="submit">Submit Listing via WhatsApp</button>
       <p class="note">Your submission will be sent for review. It will not automatically appear on the website.</p>
     </form>
+
   </div>
 </section>
 
@@ -522,8 +540,9 @@ footer a {color:#e8c29f}
 <section class="section contact" id="contact">
   <h2>Let's Connect</h2>
   <p>Have questions about a listing or want to join our marketplace?</p>
-  <a class="btn whatsapp" id="contactButton" href="#" onclick="openWhatsApp('Hello Pet Paradise! I would like to know more about your marketplace.'); return false;">Contact Us on WhatsApp</a>
+  <a class="btn whatsapp" id="contactButton" href="#">Contact Us on WhatsApp</a>
 </section>
+
 </main>
 
 <footer>
@@ -535,8 +554,7 @@ footer a {color:#e8c29f}
 </footer>
 
 <script>
-// IMPORTANT: Replace this example with your own WhatsApp number.
-// Use Pakistan country code 92, without + or spaces.
+// WhatsApp number: Pakistan country code 92, without + or spaces.
 const WHATSAPP_NUMBER = "923158484277";
 
 function openWhatsApp(message) {
@@ -562,6 +580,7 @@ function filterPets() {
     const matchesAnimal = !animal || card.dataset.animal === animal;
     const matchesSeller = !seller || card.dataset.seller === seller;
     const show = matchesText && matchesAnimal && matchesSeller;
+
     card.style.display = show ? "" : "none";
     if (show) visible++;
   });
@@ -588,6 +607,7 @@ document.querySelectorAll(".enquiry").forEach(button => {
   button.addEventListener("click", event => {
     event.preventDefault();
     const pet = button.dataset.pet;
+
     openWhatsApp("Hello Pet Paradise! I would like more information about: " + pet +
       ". Please confirm whether this listing is genuine and currently available.");
   });
